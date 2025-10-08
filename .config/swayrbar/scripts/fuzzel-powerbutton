@@ -1,0 +1,14 @@
+#!/bin/bash
+
+SELECTION="$(printf "1 - Lock\n2 - Log out\n3 - Reboot\n4 - Shutdown" | fuzzel --dmenu -l 4 -p "Power Menu: ")"
+
+case $SELECTION in
+	*"Lock")
+		swaylock -f;;
+	*"Log out")
+		swaymsg exit;;
+	*"Reboot")
+		sudo reboot;;
+	*"Shutdown")
+		sudo shutdown -h now;;
+esac

@@ -1,0 +1,12 @@
+#!/bin/bash
+
+brightness="$(cat /sys/class/backlight/*/brightness)"
+brightness_max="$(cat /sys/class/backlight/*/max_brightness)"
+
+if [[ -n "${brightness}" ]] && [[ -n "${brightness_max}" ]]
+then
+	level=$(echo "scale=2; $brightness / $brightness_max * 100" | bc)
+
+	printf "  "
+	printf " %.0f " $level
+fi

@@ -1,0 +1,20 @@
+#!/bin/bash
+
+mic_status="$(amixer -D default get Mic | grep "\[off\]")"
+
+mute_status="$(amixer -D default get Master | grep "\[off\]")"
+volume="$(amixer -D default get Master | grep -oP "(?<=\[)[^][]*%(?=])")"
+
+if [[ -z "${mic_status}" ]]; then
+	printf " "
+fi
+
+if [[ -n "${mute_status}" ]]; then
+	printf " 		"
+elif [[ "${volume%*%}" == 0 ]]; then
+	printf "		"
+elif [[ "${volume%*%}" -lt 50 ]]; then
+	printf "	${volume%*%}	"
+else
+	printf " 	${volume%*%}	"
+fi

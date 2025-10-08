@@ -1,0 +1,12 @@
+bar {
+	swaybar_command swaybar
+	status_command env RUST_BACKTRACE=1 RUST_LOG=swayr=warn swayrbar 2> $XDG_RUNTIME_DIR/swayrbar.log
+	position top
+	font pango:Liberation 10.5
+	height 20
+
+	colors {
+		statusline #ffffffff
+		background #111111cc
+	}
+}
